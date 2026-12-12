@@ -6,9 +6,9 @@
 <style>
 :root{--u:min(calc(100vw/430),calc(100dvh/932),1.5px);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#2d2f2a;overflow:hidden;overscroll-behavior:none}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+#c{position:fixed;left:0;top:0;width:100%;height:100%;height:100lvh;display:block}
 .stage{position:absolute;left:50%;top:50%;width:calc(430*var(--u));height:calc(932*var(--u));transform:translate(-50%,-50%);transition:opacity .5s}
 .stage.out{opacity:0}
 .stage>*{position:absolute}
@@ -182,20 +182,4 @@ function del(){if(busy)return;code=code.slice(0,-1);upd()}
 function check(){if(vurl){playV();return}if(code==="123456".slice(0,N)){stage.classList.add("out");setTimeout(()=>{code="";upd();stage.classList.remove("out");busy=false},1400)}
  else{dots.classList.add("shake");setTimeout(()=>{dots.classList.remove("shake");code="";upd();busy=false},550)}}
 cx.onclick=del;
-addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(/^\d$/.test(e.key)&&!e.repeat){const k=keys.find(k=>k.n==e.key);press(k);add(+e.key);setTimeout(()=>release(k),120)}else if(e.key==="Backspace")del()});
-function layout(){const d=Math.min(devicePixelRatio||1,2);cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);if(gl)gl.viewport(0,0,cv.width,cv.height);
- U=stage.getBoundingClientRect().width/393*d;
- for(const k of keys){const r=k.el.getBoundingClientRect();k.cx=(r.left+r.width/2)*d;k.cy=(r.top+r.height/2)*d;k.r=r.width/2*d}kick()}
-const arr=new Float32Array(40);
-function draw(){if(!gl)return;keys.forEach((k,i)=>{arr[i*4]=k.cx;arr[i*4+1]=k.cy;arr[i*4+2]=k.r*k.s;arr[i*4+3]=Math.max(0,k.p)});
- gl.uniform2f(loc.R,cv.width,cv.height);gl.uniform2f(loc.S,texS[0],texS[1]);gl.uniform1f(loc.U,U);gl.uniform4fv(loc.L,arr);gl.drawArrays(gl.TRIANGLES,0,3)}
-function kick(){if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}}
-function tick(t){raf=0;const h=Math.min((t-last)/1000,.033)/2;last=t;let act=false;
- for(const k of keys){for(let j=0;j<2;j++){k.sv+=(240*(k.st-k.s)-8.5*k.sv)*h;k.s+=k.sv*h;k.pv+=(600*(k.pt-k.p)-45*k.pv)*h;k.p+=k.pv*h}
-  if(Math.abs(k.st-k.s)>.002||Math.abs(k.sv)>.01||Math.abs(k.pt-k.p)>.002||Math.abs(k.pv)>.01)act=true;else{k.s=k.st;k.p=k.pt;k.sv=k.pv=0}
-  k.l.style.setProperty("--s",k.s.toFixed(4))}
- draw();if(act)raf=requestAnimationFrame(tick)}
-addEventListener("resize",layout);new ResizeObserver(layout).observe(stage);layout();
-})();
-</script>
-</body></html>
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;if(/^\d$/.test(e.key)&&!e.repeat){const k=keys.find(k=>k.n==e.key);pr
