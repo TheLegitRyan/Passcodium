@@ -4,11 +4,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
-:root{--u:min(calc(100vw/430),calc(100dvh/932),1.5px);color-scheme:dark}
+:root{--u:min(calc(100vw/430),calc(var(--H,100dvh)/932),1.5px);color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#000;overflow:hidden;overscroll-behavior:none}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-#c{position:fixed;left:0;top:0;width:100%;height:calc(100% + env(safe-area-inset-bottom,0px));height:calc(100lvh + env(safe-area-inset-bottom,0px));display:block}
+html,body{margin:0;height:100%;height:var(--H,100%);background:#000;overflow:hidden;overscroll-behavior:none}
+body{position:relative;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#c{position:fixed;left:0;top:0;width:100%;height:calc(100% + env(safe-area-inset-bottom,0px));height:var(--H,calc(100lvh + env(safe-area-inset-bottom,0px)));display:block}
 .stage{position:absolute;left:50%;top:50%;width:calc(430*var(--u));height:calc(932*var(--u));transform:translate(-50%,-50%);transition:opacity .5s}
 .stage.out{opacity:0}
 .stage>*{position:absolute}
@@ -35,7 +35,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
 .bold .l b{font-weight:900}.bold .l small{font-weight:800}.bold .t{font-weight:700}.bold .s,.bold .txt{font-weight:600}
 #bd{left:calc(182.5*var(--u));top:calc(808*var(--u));width:calc(28*var(--u));height:calc(28*var(--u));border:0;border-radius:50%;background:none;color:#fff;opacity:.4;padding:0;cursor:pointer;font:inherit;font-weight:700;font-size:calc(17*var(--u));transition:opacity .2s}#bd:hover,#bd:focus-visible,#bd[aria-pressed=true]{opacity:.9;outline:0}
 #vd{left:calc(219*var(--u));top:calc(808*var(--u));width:calc(28*var(--u));height:calc(28*var(--u));border:0;border-radius:50%;background:none;color:#fff;opacity:.4;padding:0;cursor:pointer;transition:opacity .2s}#vd:hover,#vd:focus-visible{opacity:.9;outline:0}#vd svg{width:100%;height:100%}
-#v{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000;opacity:0;pointer-events:none;transition:opacity .1s;z-index:5}#v.on{opacity:1;pointer-events:auto}
+#v{position:fixed;inset:0;width:100%;height:100%;height:var(--H,100%);object-fit:cover;background:#000;opacity:0;pointer-events:none;transition:opacity .1s;z-index:5}#v.on{opacity:1;pointer-events:auto}
 #sec{position:fixed;left:0;top:0;width:64px;height:64px;padding:0;border:0;background:transparent;opacity:0;z-index:30;cursor:default}
 #menu{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:30;display:none;flex-direction:column;gap:2px;padding:6px;min-width:230px;border-radius:16px;background:rgba(30,32,30,.55);-webkit-backdrop-filter:blur(24px) saturate(1.4);backdrop-filter:blur(24px) saturate(1.4);border:1px solid rgba(255,255,255,.14);box-shadow:0 8px 30px rgba(0,0,0,.35);transform-origin:top left}
 #menu.open{display:flex;animation:mn .2s}@keyframes mn{from{opacity:0;transform:scale(.92)}}
@@ -52,7 +52,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text"
 #eds{font-weight:600}#edz{width:100%;accent-color:#fff}
 .stage.sub .s{display:block}.stage.sub .t{top:calc(155.7*var(--u))}.stage.sub .dots{top:calc(241.55*var(--u))}
 .nogl .k{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}
-.ipad .stage{left:0;top:0;width:100%;height:100%;transform:none;--f:calc(min(100vw,100dvh)/1596);--u:calc(1.784*var(--f));--bc:47.9%;--k0:-151;--t0:-439;--d0:-363}
+.ipad .stage{left:0;top:0;width:100%;height:100%;transform:none;--f:calc(min(100vw,var(--H,100dvh))/1596);--u:calc(1.784*var(--f));--bc:47.9%;--k0:-151;--t0:-439;--d0:-363}
 @media (min-aspect-ratio:1/1){.ipad .stage{--bc:46.3%;--k0:-138.5;--t0:-451.5;--d0:-376.5}}
 .ipad .t{top:calc(var(--bc) + var(--t0)*var(--f) - 15*var(--u));font-size:calc(23.5*var(--u))}
 .ipad .dots{top:calc(var(--bc) + var(--d0)*var(--f) - 8.4*var(--u));gap:calc(32.8*var(--u))}
@@ -207,6 +207,8 @@ function tick(t){raf=0;const h=Math.min((t-last)/1000,.033)/2;last=t;let act=fal
   if(Math.abs(k.st-k.s)>.002||Math.abs(k.sv)>.01||Math.abs(k.pt-k.p)>.002||Math.abs(k.pv)>.01)act=true;else{k.s=k.st;k.p=k.pt;k.sv=k.pv=0}
   k.l.style.setProperty("--s",k.s.toFixed(4))}
  draw();if(act)raf=requestAnimationFrame(tick)}
+function setH(){const r=document.documentElement.style;if(!(navigator.standalone||matchMedia("(display-mode: standalone)").matches)){r.removeProperty("--H");return}const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),h=innerWidth>innerHeight?a:b;if(h>innerHeight&&h-innerHeight<100)r.setProperty("--H",h+"px");else r.removeProperty("--H")}
+setH();addEventListener("resize",setH);addEventListener("orientationchange",()=>setTimeout(()=>{setH();layout()},350));
 addEventListener("resize",layout);new ResizeObserver(layout).observe(stage);layout();
 })();
 </script>
