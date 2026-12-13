@@ -1,4 +1,6 @@
 # Passcodium
 A 1:1 iOS lock screen keypad replica, with full customisation and phishing capabilities.
-## iOS 26 & 27 Liquid Glass UI Only
-# Made for Education Purposes Only
+## UI Overview
+https://github.com/TheLegitRyan/Passcodium/raw/refs/heads/main/ScreenRecording_12-13-2026%2017-11-19_1.mp4
+## Made for Education Purposes Only
+You shouldn’t use this on someone else without their knowledge or consent.
